@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>С годовщиной, Ариша! 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Плавающий пастельный фон со стикерами -->
+  <div class="bg-stickers" aria-hidden="true">
+    <span class="sticker s1">💖</span>
+    <span class="sticker s2">💫</span>
+    <span class="sticker s3">✨</span>
+    <span class="sticker s4">🍗</span>
+    <span class="sticker s5">💛</span>
+    <span class="sticker s6">🎉</span>
+    <span class="sticker s7">🌸</span>
+    <span class="sticker s8">🟨</span>
+  </div>
+
+  <!-- Канвас для конфетти и сердечек -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="app">
+    <!-- ==================== ЭКРАН 1: ПРОДЛЕВАЕМ ОТНОШЕНИЯ? ==================== -->
+    <section id="screen-intro" class="screen screen--active">
+      <div class="card card--hero">
+        <div class="pill-badge" id="intro-badge">09.12.2025 → 09.12.2026</div>
+
+        <div class="hero-mascot" aria-hidden="true">
+          <div class="mascot-heart">💝</div>
+          <span class="mascot-sparkle sp-1">✨</span>
+          <span class="mascot-sparkle sp-2">💛</span>
+        </div>
+
+        <h1 class="hero-title" id="intro-title">Привет, любимая Ариша!</h1>
+        <p class="hero-subtitle" id="intro-subtitle"></p>
+
+        <div class="question-bubble">
+          <p id="intro-question"></p>
+        </div>
+
+        <div class="runaway-arena" id="runaway-arena">
+          <button type="button" class="btn btn--yes" id="btn-yes">ДА, КОНЕЧНО! 💘</button>
+          <button type="button" class="btn btn--no" id="btn-no">Нет 🙄</button>
+        </div>
+
+        <p class="tiny-hint" id="runaway-hint">Спойлер: нажать «Нет» всё равно не выйдет 😉</p>
+      </div>
+    </section>
+
+    <!-- ==================== ЭКРАН 2: МИНИ-КВИЗ ==================== -->
+    <section id="screen-quiz" class="screen">
+      <div class="card card--quiz">
+        <div class="quiz-top">
+          <span class="pill-badge pill-badge--lilac" id="quiz-step-label">Вопрос 1 из 5</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="quiz-progress"></div>
+          </div>
+        </div>
+
+        <div id="quiz-body">
+          <h2 class="section-title" id="quiz-heading">Мини-проверка на память 🧠✨</h2>
+          <p class="section-subtitle" id="quiz-subheading"></p>
+
+          <div class="quiz-question-box">
+            <h3 id="quiz-question-text"></h3>
+          </div>
+
+          <div class="quiz-options" id="quiz-options"></div>
+
+          <div class="quiz-feedback hidden" id="quiz-feedback">
+            <p id="quiz-feedback-text"></p>
+            <button type="button" class="btn btn--next hidden" id="btn-quiz-next">Дальше →</button>
+          </div>
+        </div>
+
+        <div id="quiz-finish" class="quiz-finish hidden">
+          <div class="trophy-bounce">🏆</div>
+          <h2 class="section-title" id="quiz-finish-title">1000% совпадение! 🎉</h2>
+          <p class="section-subtitle" id="quiz-finish-subtitle"></p>
+          <button type="button" class="btn btn--yes btn--pulse" id="btn-open-main">Открыть сюрприз! 🎁</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ЭКРАН 3: ГЛАВНЫЙ ЭКРАН-НАГРАДА ==================== -->
+    <section id="screen-main" class="screen">
+      <!-- 3.1 Шапка и живой таймер -->
+      <header class="card card--celebration">
+        <div class="pill-badge pill-badge--gold" id="anniversary-status-badge">🎊 ОФИЦИАЛЬНО 1 ГОД ВМЕСТЕ!</div>
+        <h1 class="main-title">С первой годовщиной, <span id="main-her-name">Ариша</span>! 💖</h1>
+        <p class="main-lead">С 9 декабря 2025 года прошло уже ровно:</p>
+
+        <div class="timer-grid" id="timer-grid">
+          <div class="timer-box">
+            <span class="timer-num" id="t-days">365</span>
+            <span class="timer-label" id="t-days-label">дней</span>
+          </div>
+          <div class="timer-box">
+            <span class="timer-num" id="t-hours">00</span>
+            <span class="timer-label" id="t-hours-label">часов</span>
+          </div>
+          <div class="timer-box">
+            <span class="timer-num" id="t-mins">00</span>
+            <span class="timer-label" id="t-mins-label">минут</span>
+          </div>
+          <div class="timer-box">
+            <span class="timer-num" id="t-secs">00</span>
+            <span class="timer-label" id="t-secs-label">секунд</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- 3.2 Полароиды + Roblox Edition -->
+      <section class="block">
+        <div class="block-header">
+          <span class="pill-badge pill-badge--yellow">📸 НАШИ ФОТКИ • ROBLOX EDITION</span>
+          <h2 class="block-title">Немного наших кадров</h2>
+          <p class="block-subtitle">Общих фоток у нас пока немного, но я их очень люблю. <strong>Нажми на любую</strong> — на обратной стороне я кое-что написал 👆</p>
+        </div>
+
+        <div class="polaroid-grid" id="polaroid-grid"></div>
+      </section>
+
+      <!-- 3.3 Баночка причин, почему я тебя люблю -->
+      <section class="block">
+        <div class="card card--jar">
+          <div class="block-header">
+            <span class="pill-badge pill-badge--pink">🫙 ЗАПИСКИ ДЛЯ ТЕБЯ</span>
+            <h2 class="block-title">Почему я тебя люблю</h2>
+            <p class="block-subtitle">Нажимай на баночку или кнопку — внутри записки от меня</p>
+          </div>
+
+          <div class="jar-stage">
+            <button type="button" class="jar-button" id="jar-button" aria-label="Вытянуть записку из баночки">
+              <svg class="jar-svg" viewBox="0 0 180 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Крышка -->
+                <rect x="46" y="14" width="88" height="22" rx="8" fill="#FF85B3" stroke="#2D2038" stroke-width="4.5" />
+                <rect x="54" y="34" width="72" height="10" rx="4" fill="#FFD166" stroke="#2D2038" stroke-width="4" />
+                <!-- Стеклянная банка -->
+                <path d="M44 44 H136 C150 44 158 58 158 76 V154 C158 174 144 186 124 186 H56 C36 186 22 174 22 154 V76 C22 58 30 44 44 44 Z" fill="#FFFDF9" fill-opacity="0.92" stroke="#2D2038" stroke-width="5" />
+                <!-- Блик стекла -->
+                <path d="M38 74 V142" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.85" />
+                <!-- Записки и сердечки внутри -->
+                <rect x="44" y="128" width="38" height="24" rx="6" transform="rotate(-14 44 128)" fill="#FFE066" stroke="#2D2038" stroke-width="3.5" />
+                <rect x="92" y="134" width="40" height="24" rx="6" transform="rotate(11 92 134)" fill="#A8E6CF" stroke="#2D2038" stroke-width="3.5" />
+                <rect x="64" y="148" width="44" height="24" rx="6" transform="rotate(-4 64 148)" fill="#FFCAD4" stroke="#2D2038" stroke-width="3.5" />
+                <text x="58" y="114" font-size="24">💖</text>
+                <text x="102" y="110" font-size="22">💛</text>
+                <text x="80" y="92" font-size="20">✨</text>
+                <!-- Этикетка -->
+                <rect x="46" y="72" width="88" height="44" rx="12" fill="#FFF0F6" stroke="#2D2038" stroke-width="3.5" />
+                <text x="90" y="92" text-anchor="middle" fill="#2D2038" font-family="Nunito, sans-serif" font-weight="900" font-size="13">ДЛЯ</text>
+                <text x="90" y="108" text-anchor="middle" fill="#FF4D8D" font-family="Nunito, sans-serif" font-weight="900" font-size="14">АРИШИ ♥</text>
+              </svg>
+            </button>
+
+            <div class="reason-note" id="reason-note">
+              <span class="reason-pin" aria-hidden="true">📌</span>
+              <p class="reason-text" id="reason-text">Нажми на баночку, чтобы вытянуть первую записку</p>
+              <span class="reason-counter" id="reason-counter">Открыто: 0 из 16</span>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn--jar" id="btn-pull-reason">Вытянуть записку 💌</button>
+        </div>
+      </section>
+
+      <!-- 3.4 Скретч-купоны -->
+      <section class="block">
+        <div class="block-header">
+          <span class="pill-badge pill-badge--mint">🎟️ ПОТРИ ПАЛЬЦЕМ</span>
+          <h2 class="block-title">Твои купоны</h2>
+          <p class="block-subtitle">Потри защитный слой пальцем или мышкой — под ним кое-что для тебя ✨</p>
+        </div>
+
+        <div class="coupons-grid" id="coupons-grid"></div>
+      </section>
+
+      <!-- 3.5 Финальное письмо -->
+      <section class="block">
+        <div class="card card--letter">
+          <div class="letter-stamp" aria-hidden="true">💌</div>
+          <h2 class="letter-title" id="letter-title">Моей любимой Арише</h2>
+          <div class="letter-body" id="letter-body"></div>
+          <p class="letter-signature" id="letter-signature"></p>
+
+          <div class="footer-actions">
+            <button type="button" class="btn btn--yes" id="btn-confetti-more">Запустить салют ещё раз! 🎆</button>
+            <button type="button" class="btn btn--ghost" id="btn-replay-quiz">Пройти квиз заново ↻</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p>Сделал для тебя с любовью • <span id="footer-names">Юра ❤️ Арина</span> • 09.12.2025 — ∞</p>
+      </footer>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
